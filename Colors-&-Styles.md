@@ -1,0 +1,21 @@
+# Color Support
+Color support is provided through the [ColorManager](https://github.com/pavkam/sharpie/blob/main/Sharpie/ColorManager.cs) class. The instance of this class can be obtained by referencing the `Terminal.Colors` property after the terminal is initialized.
+
+There are three important properties one can consult to check for color features of the terminal:
+* `Enabled` is `true` if the color support has been enabled at the terminal initialization time (through `TerminalOptions`),
+* `ColorsAreSupported` specifies whether the terminal supports colors in general, and,
+* `CanRedefineColors` specifies whether the terminal allows redefining the colors.
+
+Normally all modern terminals support colors and most, if not all applications will enable color support. But these properties are still kept for sanity reasons. `CanRedefineColors` on the other hand depends on the terminal emulator being used. Most will support color redefinition as well.
+
+## Color Mixtures
+To use colors in a **Sharpie** application, one needs to create [ColorMixture](https://github.com/pavkam/sharpie/blob/main/Sharpie/ColorMixture.cs) instances. A `ColorMixture` is a combination of a _foreground_ and a _background_ color. Each cell on the terminal uses these two colors to draw, thus, a mixture is always required.
+
+To manipulate `ColorMixture` instances, one can use `ColorManager.MixColors` and `ColorManager.ReMixColors` methods. The application can then cache the `ColorMixture` instances and use them all over the code. For example, one could define a `ButtonColorMixture` that would be a standard mixture used throughout the entirety of the application.
+
+## Redefining Colors
+For terminals that support this functionality, one can use `ColorManager.RedefineColor` method to change the `RGB` of individual colors to any value beyond the standard ones. This is useful for applications looking for more realistic color palettes. To obtain the `RGB` of a color, one can use `ColorManager.BreakdownColor` on a given color.
+
+For convenience, the standard colors are defined in [StandardColor](https://github.com/pavkam/sharpie/blob/main/Sharpie/StandardColor.cs) enum.
+
+
