@@ -1,6 +1,6 @@
 Welcome to **Sharpie**, the Curses-based terminal manipulation library for modern .NET.
 
-Start by reading about [Setting Up The Terminal](Setting Up The Terminal), and feel free to report any [issues](https://github.com/pavkam/sharpie/issues) and improvement requests.
+Start by reading about [Setting Up The Terminal](Setting-Up-the-Terminal), and feel free to report any [issues](https://github.com/pavkam/sharpie/issues) and improvement requests.
 
 The library was born out of my necessity for a simple .NET library for using the terminal. The standard .NET `Console` class was not suitable for my needs as it abstracts things way too much. The only viable way was either to write an `xterm`/`vt1000` emulation library from scratch or use an existing one such as `ncurses`. I chose the latter as `ncurses` is well-established, maintained and available on multiple platforms.
 
