@@ -18,4 +18,16 @@ For terminals that support this functionality, one can use `ColorManager.Redefin
 
 For convenience, the standard colors are defined in [StandardColor](https://github.com/pavkam/sharpie/blob/main/Sharpie/StandardColor.cs) enum.
 
+# Video Attributes
+The [VideoAttrbute](https://github.com/pavkam/sharpie/blob/main/Sharpie/VideoAttrbute.cs) enum defines a large number of attributes that can be applied to text within the terminal. For example `VideoAttribute.Underline` will draw underlined text if applied. Attributes are flags and can be combined together such as:
+```csharp
+var attrs = VideoAttribute.StandOut | VideoAttribute.Underline;
+```
 
+Note that not all attributes are available on all terminals. To check for supported attributes use `Terminal.SupportedAttributes` value:
+```csharp
+var attrs = terminal.SupportedAttributes.HasFlag(VideoAttribute.Underline) ? VideoAttribute.Underline : VideoAttribute.Italic;
+```
+
+# Styles
+Finally, the combination of `ColorMixture` and `VideoAttributes` is called a [Style](https://github.com/pavkam/sharpie/blob/main/Sharpie/Style.cs). Application developers are encouraged to create styles and cache them for the entirety of the application's lifetime. This eases the development and allows maintaining a consistent look-and-feel of the UI within the terminal.
