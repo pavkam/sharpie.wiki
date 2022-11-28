@@ -4,9 +4,9 @@
 * [MouseMoveEvent](https://github.com/pavkam/sharpie/blob/main/Sharpie/MouseMoveEvent.cs) is triggered when the mouse is moved over the terminal screen (only if the mouse has been enabled),
 * [MouseActionEvent](https://github.com/pavkam/sharpie/blob/main/Sharpie/MouseActionEvent.cs) is triggered when the user presses any button on the mouse or uses the mouse wheel (only if the mouse has been enabled).
 
-To read these events, an application has to create an "event loop" using the `Window.ProcessEvents`:
+To read these events, an application has to create an "event loop" using the `EventPump.ProcessEvents`:
 ```csharp
-foreach (var @event in terminal.Screen.ProcessEvents(CancellationToken.None))
+foreach (var @event in terminal.Events.Listen())
 {
     terminal.Screen.WriteText($"{@event}\n");
     if (@event is KeyEvent { Char.Value: 'C', Modifiers: ModifierKey.Ctrl })
