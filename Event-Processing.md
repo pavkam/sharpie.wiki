@@ -1,5 +1,7 @@
 # Events
 **Sharpie** abstracts away dealing with user and system events through the use of the [Event](https://github.com/pavkam/sharpie/blob/main/Sharpie/Event.cs) class. `Event` is the base class used by a number of derivatives:
+* [StartEvent](https://github.com/pavkam/sharpie/blob/main/Sharpie/StartEvent.cs), emitted right after the event processing starts. Useful indicator that application can start initializing other async structures,
+* [StopEvent](https://github.com/pavkam/sharpie/blob/main/Sharpie/StartEvent.cs), emitted right after the event processing stops,
 * [TerminalAboutToResizeEvent](https://github.com/pavkam/sharpie/blob/main/Sharpie/TerminalAboutToResizeEvent.cs), emitted when the terminal is about to be resized. Applications should not rely on this event much as it might not be emitted as expected,
 * [TerminalResizeEvent](https://github.com/pavkam/sharpie/blob/main/Sharpie/TerminalResizeEvent.cs), emitted when the terminal has been resized. Applications are expected to recalculate their windows and redraw the affected areas when this event is encountered,
 * [KeyEvent](https://github.com/pavkam/sharpie/blob/main/Sharpie/KeyEvent.cs), emitted when a key has been pressed. Use this event to interact with the user's keyboard input,
