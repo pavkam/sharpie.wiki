@@ -19,13 +19,15 @@ For example, the same code can be rewritten as:
 ```csharp
 using var terminal = new Terminal(NativeCursesProvider.Instance, new());
 
-Task.Run(() => terminal.Run((_, _) => Task.CompletedTask);
-
-terminal.Delegate(() => terminal.Screen.WriteText("Hello"));
-terminal.Delegate(() => terminal.Screen.WriteText("World"));
-terminal.Delegate(() => terminal.Screen.Refresh());
-
-terminal.Stop(true);
+terminal.Run((t, e) => {
+    if (e is StartEvent) 
+    {
+        t.Delegate(() => t.Screen.WriteText("Hello"));
+        t.Delegate(() => t.Screen.WriteText("World"));
+        t.Delegate(() => t.Screen.Refresh());
+    }
+    return Task.CompletedTask;
+});
 ```
 Yes, I know the example is not the best one, but what it shows is that `Terminal.Run` blocks the executing thread and executes all operations in a synchronized manner, thus avoiding any overlap and race conditions. The `Terminal.Delegate` method pushes an action to be executed in a synchronized manner.
 
