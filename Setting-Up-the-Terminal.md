@@ -39,4 +39,4 @@ Once an instance of `Terminal` is created, one can use all its functionality to 
 * `SoftLabelKeys`, which allows the creation of bottom status-bar-like artifacts,
 * `Events`, to start processing events.
 
-For more information about curses visit [this](https://invisible-island.net/ncurses/) website.
+For more information about Curses visit [this](https://invisible-island.net/ncurses/) website.
