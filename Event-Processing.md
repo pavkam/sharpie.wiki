@@ -21,4 +21,4 @@ foreach (var @event in terminal.Events.Listen(CancellationToken.None))
 
 In the example above the events are listened to on the main window called `Screen`. If the application has other windows created, it can choose to process events on those windows instead. Developers will need to provide a `CancellationToken` in order to be able to interrupt the execution of the `Listen` loop.
 
-> Note, that this method of processing events is referred to as **raw** or **unsynchronized**. In this mode, **Sharpie** does not try to ensure that all operations are synchronized against a thread/context. See  
+> Note, that this method of processing events is referred to as **raw** or **unsynchronized**. In this mode, **Sharpie** does not try to ensure that all operations are synchronized against a thread/context. See [Thread Safety](Thread-Safety) for more details on this topic.
