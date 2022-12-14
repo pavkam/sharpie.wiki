@@ -2,7 +2,7 @@
 **Sharpie**, and its underlying `NCurses` library is inherently **not thread-safe**. Any two concurrent operations performed on Sharpie objects can result in undefined behavior. By default, when using **Sharpie** that is the behavior you get.
 
 For example, assume the following (**clearly illustrative**) code:
-```charp
+```csharp
 using var terminal = new Terminal(NativeCursesProvider.Instance, new());
 
 Task.Run(() => terminal.Screen.WriteText("Hello"));
@@ -16,7 +16,7 @@ This code will likely result in strange artifacts on the screen as all three par
 This is where `Terminal.Run` comes into the picture. Application developers are encouraged to use this facility to transition the library into **synchronized** mode.
 
 For example, the same code can be rewritten as:
-```charp
+```csharp
 using var terminal = new Terminal(NativeCursesProvider.Instance, new());
 
 Task.Run(() => terminal.Run((_, _) => Task.CompletedTask);
