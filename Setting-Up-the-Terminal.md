@@ -6,16 +6,18 @@ In order to use **Sharpie** one needs the following prerequisites:
 * A console app project.
 
 # Initialization
-Before the `Terminal` is usable, one needs to check whether the Curses library is available on the current system. This can be achieved by using [NativeCursesProvider](https://github.com/pavkam/sharpie/blob/main/Sharpie/NativeCursesProvider.cs) class as follows:
+Before the `Terminal` is usable, one needs to initialize the desired Curses library. This can be achieved by using [CursesBackend](https://github.com/pavkam/sharpie/blob/main/Sharpie/Backend/CursesBackend.cs) class as follows:
 ```csharp
-if (NativeCursesProvider.IsAvailable) 
+ICursesBackend backend;
+try 
 {
-    Console.WriteLine("Sorry, Curses library not found.");
+    backend = CursesBackend.NCurses()) 
+} catch (CursesInitializationException error) 
+{
+    Console.WriteLine("Sorry, Curses library not found or incompatible.");
     return 1;
 }
 ```
-
-If the library is available, use `NativeCursesProvider.Instance` to get an instance of [ICursesProvider](https://github.com/pavkam/sharpie/blob/main/Sharpie/ICursesProvider.cs). The object implementing this interface is the way the rest of the library interfaces with Curses.
 
 The next step is selecting the terminal options by using the [TerminalOptions](https://github.com/pavkam/sharpie/blob/main/Sharpie/TerminalOptions.cs) class.
 
@@ -23,9 +25,9 @@ And finally, one needs to create an instance of the [Terminal](https://github.co
 
 Example:
 ```csharp
-var curses = NativeCursesProvider.Instance;
+var backend = CursesBackend.NCurses();
 var options = new TerminalOptions(UseMouse: false);
-using var terminal = new Terminal(curses, options);
+using var terminal = new Terminal(backend, options);
 
 // .. the rest of your application here.
 ```
