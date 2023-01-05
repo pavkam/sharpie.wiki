@@ -1,6 +1,7 @@
 # Prerequisites
 In order to use **Sharpie** one needs the following prerequisites:
 * NCurses installed. Most Unix-like systems have this library installed by default,
+* PDCurses or PDCursesMod installed. These can be obtained from https://github.com/wmcbrine/PDCurses or https://github.com/Bill-Gray/PDCursesMod and built for the local environment.
 * .NET 6.0+,
 * The [Nuget](https://www.nuget.org/packages/Sharpie-Curses) package installed,
 * A console app project.
@@ -11,13 +12,15 @@ Before the `Terminal` is usable, one needs to initialize the desired Curses libr
 ICursesBackend backend;
 try 
 {
-    backend = CursesBackend.NCurses()) 
+    backend = CursesBackend.Load()) 
 } catch (CursesInitializationException error) 
 {
-    Console.WriteLine("Sorry, Curses library not found or incompatible.");
+    Console.WriteLine("Sorry, no compatible Curses library found.");
     return 1;
 }
 ```
+
+The `CursesBackend.Load()` can be invoked with an additional argument of type `CursesBackend.Provider`. This enumeration lists the supported backed. By default `Load()` uses `CursesBackend.Provider.Any` to try to load any of the available Curses libraries. You can, also, specify the library manually by calling `Load(CursesBackend.Provider.NCurses, "/path/to/curses/or/lib/name")`.
 
 The next step is selecting the terminal options by using the [TerminalOptions](https://github.com/pavkam/sharpie/blob/main/Sharpie/TerminalOptions.cs) class.
 
